@@ -1,0 +1,37 @@
+=== sma_baseline.py: baseline (problem statement) ===
+Heating: enters A_s at t = 7.27 s (I = 0.291 A), leaves A_f at t = 8.77 s (I = 0.351 A), plateau = 1.501 s
+Peak C_eff/(m cp), heating = 5.50 at 73.0 degC
+Cooling: enters M_s at t = 12.15 s, leaves M_f at t = 15.10 s, plateau = 2.952 s
+Peak C_eff/(m cp), cooling = 5.50 at 47.0 degC
+End-of-ramp temperature = 123.91 degC; radiative 1.3591 mW = 2.43% of convective 55.9327 mW
+Hysteresis loop: heating transformation at I = 0.255 -> 0.299 A; cooling at I = 0.142 -> 0.069 A
+
+=== sma_heating.py: HEATING, Method 1 vs Method 2 ===
+Iset = 0.2575 A
+t_Af: Method 1 = 15.88 s, Method 2 = 8.15 s  ->  48.6% faster
+Energy: Method 1 = 294.62 mJ, Method 2 = 202.33 mJ  ->  31.3% less
+Peak current: Method 1 = 0.257 A, Method 2 = 0.350 A
+Isolation: pure wire on Iset ramp = 16.95 s  ->  dilution-only speedup 6.3%
+Stroke rise time 10-90%: Method 1 = 3.945 s, Method 2 = 0.907 s; max stroke 0.34 / 0.40 mm
+FF without latent term: 12.57 s, 324.4 mJ  ->  latent-term gain 35.1% time, 37.6% energy
+Hybrid (composite + FF-LHC): 8.15 s, 192.9 mJ
+
+=== sma_cooling.py: COOLING, Method 1 vs Method 2 ===
+Target rate = -4.800 degC/s, Q_active,max = 183.78 mW
+t_Mf: Method 1 = 3.85 s, Method 2 = 3.37 s  ->  12.3% faster
+Method 2 auxiliary energy = 12.83 mJ, peak power = 12.64 mW
+Isolation: pure wire passive = 4.41 s  ->  dilution-only speedup 12.7%
+Stroke fall time 90-10%: Method 1 = 1.880 s, Method 2 = 1.230 s
+Cooling-target sweep (same ceiling): target, t_Mf, E_aux, peak Q
+    10 s    3.37 s    12.8 mJ    12.6 mW
+     5 s    2.49 s    23.9 mJ    37.8 mW
+     3 s    2.08 s    29.0 mJ    71.4 mW
+     2 s    1.76 s    33.6 mJ   113.4 mW
+     1 s    1.02 s    49.3 mJ   183.8 mW
+
+=== sma_self_sensing.py: realistic self-sensing vs oracle ceiling ===
+t_Af: oracle = 8.15 s, realistic = 8.34 s  ->  ceiling recovered 97.7%  (Eq. 4.16)
+Energy: oracle = 202.33 mJ, realistic = 202.44 mJ
+Peak current: oracle = 0.350 A, realistic = 0.343 A
+RMS(T_true - T_hat): all = 4.34, observable = 0.32, dead-reckoning = 4.40 degC
+Steady-state offset T_set - T_true (mean over last 5 s) = 4.96 degC
